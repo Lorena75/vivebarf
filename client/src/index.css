@@ -1,0 +1,346 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8faf9;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Nueva paleta de colores: Verdes, Grises y Violetas */
+:root {
+  /* Colores principales */
+  --primary-color: #6b8e7a;        /* Verde principal */
+  --primary-dark: #5a7a68;         /* Verde oscuro */
+  --primary-light: #8fa89c;        /* Verde claro */
+  
+  /* Colores secundarios - Violetas */
+  --secondary-color: #8b7ca6;      /* Violeta principal */
+  --secondary-dark: #7a6b95;       /* Violeta oscuro */
+  --secondary-light: #a394c2;      /* Violeta claro */
+  
+  /* Colores de acento - Grises */
+  --accent-color: #6c757d;         /* Gris principal */
+  --accent-light: #adb5bd;         /* Gris claro */
+  --accent-dark: #495057;          /* Gris oscuro */
+  
+  /* Colores de fondo */
+  --background-primary: #f8faf9;   /* Fondo principal (verde muy claro) */
+  --background-secondary: #f3f6f4; /* Fondo secundario */
+  --background-card: #ffffff;      /* Fondo de tarjetas */
+  
+  /* Colores de texto */
+  --text-primary: #2d3436;         /* Texto principal */
+  --text-secondary: #636e72;       /* Texto secundario */
+  --text-light: #74b9ff;           /* Texto claro */
+  --text-dark: #2d3436;            /* Texto oscuro */
+  
+  /* Colores de estado */
+  --success-color: #6b8e7a;        /* Verde éxito */
+  --warning-color: #f39c12;        /* Naranja advertencia */
+  --error-color: #e74c3c;          /* Rojo error */
+  --info-color: #8b7ca6;           /* Violeta información */
+  
+  /* Colores de borde */
+  --border-color: #dee2e6;         /* Borde principal */
+  --border-light: #e9ecef;         /* Borde claro */
+  --border-dark: #adb5bd;          /* Borde oscuro */
+  
+  /* Sombras */
+  --shadow-light: 0 2px 4px rgba(107, 142, 122, 0.1);
+  --shadow-medium: 0 4px 8px rgba(107, 142, 122, 0.15);
+  --shadow-heavy: 0 8px 16px rgba(107, 142, 122, 0.2);
+  
+  /* Gradientes */
+  --gradient-primary: linear-gradient(135deg, #6b8e7a 0%, #8b7ca6 100%);
+  --gradient-secondary: linear-gradient(135deg, #8b7ca6 0%, #6c757d 100%);
+  --gradient-accent: linear-gradient(135deg, #f8faf9 0%, #f3f6f4 100%);
+}
+
+/* Estilos globales actualizados */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+main {
+  padding-top: 80px; /* Ajusta este valor según la altura de tu header */
+}
+
+/* Botones base */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  margin: 0.25rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-light);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  background: var(--accent-light);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--accent-color);
+  color: white;
+}
+
+.btn-success {
+  background: var(--success-color);
+  color: white;
+}
+
+.btn-success:hover {
+  background: var(--primary-dark);
+}
+
+.btn-danger {
+  background: var(--error-color);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #c0392b;
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+/* Tarjetas */
+.card {
+  background: var(--background-card);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-light);
+  border: 1px solid var(--border-light);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-medium);
+  transform: translateY(-2px);
+}
+
+/* Formularios */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  background: var(--background-card);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(107, 142, 122, 0.1);
+}
+
+/* Estados y badges */
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-pending {
+  background: rgba(243, 156, 18, 0.1);
+  color: #f39c12;
+  border: 1px solid rgba(243, 156, 18, 0.3);
+}
+
+.status-confirmed {
+  background: rgba(107, 142, 122, 0.1);
+  color: var(--primary-color);
+  border: 1px solid rgba(107, 142, 122, 0.3);
+}
+
+.status-delivered {
+  background: rgba(107, 142, 122, 0.2);
+  color: var(--primary-dark);
+  border: 1px solid var(--primary-color);
+}
+
+.status-active {
+  background: rgba(107, 142, 122, 0.1);
+  color: var(--success-color);
+  border: 1px solid rgba(107, 142, 122, 0.3);
+}
+
+.status-inactive {
+  background: rgba(108, 117, 125, 0.1);
+  color: var(--accent-color);
+  border: 1px solid rgba(108, 117, 125, 0.3);
+}
+
+/* Spinner de carga */
+.spinner {
+  border: 4px solid var(--border-light);
+  border-top: 4px solid var(--primary-color);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Utilidades */
+.text-center {
+  text-align: center;
+}
+
+.text-primary {
+  color: var(--primary-color);
+}
+
+.text-secondary {
+  color: var(--secondary-color);
+}
+
+.text-muted {
+  color: var(--text-secondary);
+}
+
+.bg-primary {
+  background: var(--gradient-primary);
+}
+
+.bg-secondary {
+  background: var(--background-secondary);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -0.75rem;
+}
+
+.col {
+  flex: 1;
+  padding: 0.75rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 0.5rem;
+  }
+  
+  .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+  
+  .card {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+}
+
+/* WhatsApp Floating Button */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25d366;
+  color: white;
+  border-radius: 50px;
+  padding: 15px 20px;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+  z-index: 1000;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+  background: #20b858;
+  transform: translateY(-3px);
+  color: white;
+}
+
+/* Loading Spinner */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}

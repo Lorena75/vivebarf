@@ -1,0 +1,587 @@
+.home {
+  padding: 0;
+  min-height: 100vh;
+  /* Dejar espacio igual a la altura del header fijo para que el carrusel empiece justo debajo del menú */
+  padding-top: 70px;
+}
+
+/* Hero Section */
+.hero {
+  background: var(--gradient-primary);
+  padding: 2rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(107, 142, 122, 0.1) 0%, rgba(139, 124, 166, 0.1) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.hero-logo {
+  margin-bottom: 1.5rem;
+}
+
+.hero-logo-image {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+.hero-content h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+  opacity: 0.9;
+}
+
+.hero-description {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-carousel {
+  margin-bottom: 2rem; /* Espacio entre el carrusel y los iconos */
+  margin-top: 0; /* El offset del header lo maneja .home */
+}
+
+/* Icon Navigation Section */
+.icon-nav {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.icon-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: transform 0.3s ease;
+}
+
+.icon-link:hover {
+  transform: scale(1.1);
+}
+
+.icon-image {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.icon-link:hover .icon-image {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.icon-link span {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* Services Navigation */
+.services-nav {
+  padding: 3rem 0;
+  background: var(--background-primary);
+}
+
+.services-nav h2 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  color: var(--text-primary);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.service-card {
+  background: var(--background-card);
+  border-radius: 20px;
+  padding: 2.5rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-light);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.service-card.primary::before {
+  background: linear-gradient(135deg, rgba(107, 142, 122, 0.05) 0%, rgba(107, 142, 122, 0.1) 100%);
+}
+
+.service-card.secondary::before {
+  background: linear-gradient(135deg, rgba(139, 124, 166, 0.05) 0%, rgba(139, 124, 166, 0.1) 100%);
+}
+
+.service-card.tertiary::before {
+  background: linear-gradient(135deg, rgba(108, 117, 125, 0.05) 0%, rgba(108, 117, 125, 0.1) 100%);
+}
+
+.service-card.quaternary::before {
+  background: linear-gradient(135deg, rgba(107, 142, 122, 0.05) 0%, rgba(139, 124, 166, 0.05) 100%);
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-heavy);
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-card.primary:hover {
+  border-color: var(--primary-color);
+}
+
+.service-card.secondary:hover {
+  border-color: var(--secondary-color);
+}
+
+.service-card.tertiary:hover {
+  border-color: var(--accent-color);
+}
+
+.service-card.quaternary:hover {
+  border-color: var(--primary-color);
+}
+
+.service-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.service-icon {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.service-card h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.service-card p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex-grow: 1;
+  margin-bottom: 1.5rem;
+}
+
+.service-arrow {
+  font-size: 1.5rem;
+  font-weight: bold;
+  align-self: flex-end;
+  transition: transform 0.3s ease;
+}
+
+.service-card.primary .service-arrow {
+  color: var(--primary-color);
+}
+
+.service-card.secondary .service-arrow {
+  color: var(--secondary-color);
+}
+
+.service-card.tertiary .service-arrow {
+  color: var(--accent-color);
+}
+
+.service-card.quaternary .service-arrow {
+  color: var(--primary-color);
+}
+
+.service-card:hover .service-arrow {
+  transform: translateX(5px);
+}
+
+/* Why Choose Us */
+.why-choose-us {
+  padding: 4rem 0;
+  background: linear-gradient(135deg, var(--background-secondary) 0%, var(--background-primary) 100%);
+}
+
+.why-choose-us h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.benefit-item {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2rem 2.2rem;
+  border-radius: 18px;
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.benefit-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(139, 124, 166, 0.12), transparent 55%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.benefit-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  border-color: rgba(139, 124, 166, 0.3);
+}
+
+.benefit-item:hover::before {
+  opacity: 1;
+}
+
+.benefit-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  margin-bottom: 0.25rem;
+  background: rgba(139, 124, 166, 0.08);
+}
+
+.benefit-item h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--text-primary);
+}
+
+.benefit-item p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-size: 0.98rem;
+}
+
+/* Call to Action */
+.cta {
+  background: var(--gradient-primary);
+  padding: 2.5rem 1rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  z-index: 1;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cta-content h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.cta-content p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  color: var(--text-secondary);
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-large {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .home {
+    padding-top: 70px; /* Mantener el mismo offset bajo 768px, para que no se solape con el menú */
+  }
+
+  .hero {
+    padding: 1.5rem 0;
+  }
+
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+  
+  .hero-description {
+    font-size: 0.95rem;
+  }
+  
+  .hero-logo-image {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .services-nav,
+  .why-choose-us {
+    padding: 2rem 0;
+  }
+
+  .services-nav h2,
+  .why-choose-us h2 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+  }
+  
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 0 1rem;
+  }
+  
+  .service-card {
+    padding: 2rem;
+    min-height: 180px;
+  }
+  
+  .benefits-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 0 1rem;
+  }
+
+  .cta {
+    padding: 2rem 1rem;
+  }
+
+  .cta-content h2 {
+    font-size: 1.8rem;
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .btn-large {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .icon-nav {
+    gap: 2rem;
+  }
+
+  .icon-image {
+    width: 80px;
+    height: 80px;
+  }
+
+  .icon-link span {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .home {
+    padding-top: 70px; /* Usar el mismo offset; si el header móvil es más bajo se puede ajustar aquí */
+  }
+
+  .hero {
+    padding: 1rem 0;
+  }
+
+  .hero-content h1 {
+    font-size: 1.6rem;
+  }
+
+  .hero-logo-image {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .services-nav,
+  .why-choose-us,
+  .cta {
+    padding: 1.5rem 0;
+  }
+  
+  .service-card,
+  .benefit-item {
+    padding: 1.5rem;
+  }
+
+  .services-nav h2,
+  .why-choose-us h2,
+  .cta-content h2 {
+    font-size: 1.6rem;
+  }
+
+  .hero-carousel {
+    margin-bottom: 1rem;
+  }
+
+  .icon-nav {
+    flex-direction: row;
+    gap: 2rem;
+    padding: 1.5rem 0;
+  }
+
+  .icon-image {
+    width: 70px;
+    height: 70px;
+  }
+  .whatsapp-float-button {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #25D366;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  cursor: pointer;
+  z-index: 1000;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.whatsapp-float-button:hover {
+  background-color: #1ebe5d;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+
+.whatsapp-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.whatsapp-text {
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .whatsapp-float-button {
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .whatsapp-text {
+    display: none; /* en móvil solo se ve el círculo */
+  }
+}
+}

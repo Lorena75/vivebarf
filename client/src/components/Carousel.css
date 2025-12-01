@@ -1,0 +1,49 @@
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 60vh; /* Altura más moderada para que se vea la imagen completa y deje contenido debajo */
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: transparent;
+}
+
+.carousel-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  will-change: opacity;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+}
+
+.carousel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Mostrar la imagen completa sin recortarla */
+  object-position: center;
+  background-color: #fff; /* Fondo neutro detrás de la imagen si sobran bandas */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .carousel-container {
+    height: 50vh; /* Algo más baja en tablets/móviles para que quepa mejor en pantalla */
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-container {
+    height: 45vh; /* Más baja en móviles pequeños para que no ocupe toda la pantalla */
+  }
+}

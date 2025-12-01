@@ -1,0 +1,222 @@
+.order-form-page {
+  padding: 2rem 0;
+}
+
+/* Calculation Display Styles */
+.calculation-display {
+  background: linear-gradient(135deg, #e8f5e8 0%, #f0f9f0 100%);
+  border: 2px solid #4CAF50;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.1);
+}
+
+.calculation-display h3 {
+  color: #2E7D32;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.calculation-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.calculation-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  border-left: 4px solid #4CAF50;
+}
+
+.calculation-item label {
+  font-weight: 600;
+  color: #2E7D32;
+  margin: 0;
+}
+
+.calculation-value {
+  font-weight: 700;
+  color: #1B5E20;
+  font-size: 1.1rem;
+}
+
+.calculation-value.highlight {
+  background: #4CAF50;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 1.2rem;
+}
+
+.calculation-note {
+  display: block;
+  text-align: center;
+  color: #558B2F;
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .calculation-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .calculation-item:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: 300px;
+  }
+}
+
+.order-form-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.order-form-header h1 {
+  font-size: 2.5rem;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+.order-form-header p {
+  font-size: 1.1rem;
+  color: var(--text-light);
+}
+
+.order-form {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.order-form h2 {
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.order-form h3 {
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.radio-label:hover {
+  border-color: var(--primary-pink);
+  background: var(--light-gray);
+}
+
+.radio-label input[type="radio"] {
+  margin: 0;
+}
+
+.radio-label input[type="radio"]:checked + span {
+  font-weight: 600;
+}
+
+.radio-label:has(input[type="radio"]:checked) {
+  border-color: var(--primary-pink);
+  background: var(--primary-pink);
+  color: var(--text-dark);
+}
+
+.delivery-fields,
+.branch-selection {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.error {
+  color: #e74c3c;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.form-control:invalid {
+  border-color: #e74c3c;
+}
+
+.form-control:valid {
+  border-color: var(--accent-green);
+}
+
+/* Loading state for submit button */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn .spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .order-form-header h1 {
+    font-size: 2rem;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .radio-group {
+    gap: 0.75rem;
+  }
+  
+  .radio-label {
+    padding: 0.75rem;
+  }
+}
+/* En móviles, apilar vertical para que no se desplacen raro */
+@media (max-width: 600px) {
+  .radio-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

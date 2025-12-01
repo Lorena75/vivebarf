@@ -1,0 +1,11 @@
+{
+    "debug.node.autoAttach": "on",
+    "debug.terminal.clearBeforeReusing": true,
+    "debug.console.acceptSuggestionOnEnter": "on",
+    "debug.allowBreakpointsEverywhere": true,
+    "debug.javascript.usePreview": true,
+    "debug.javascript.codelens.npmScripts": "all",
+    "debug.javascript.autoAttachFilter": "onlyWithFlag",
+    "json.schemaDownload.enable": false,
+    "problems.decorations.enabled": false
+}
